@@ -1,5 +1,3 @@
-"""Background consumer of the Celery event stream."""
-
 from __future__ import annotations
 
 import threading

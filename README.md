@@ -1,39 +1,46 @@
 # celery-top
 
-**htop for Celery.** A real-time terminal dashboard for your Celery cluster: workers, tasks, failures and retries — one command, no web server.
+htop for Celery. One command and you see what your cluster is doing right now — workers, tasks, failures, retries. No web server, nothing to deploy.
 
 ```
 pip install celery-top
 celery-top -b redis://localhost:6379/0
 ```
 
-> ⚠️ Early alpha. The core event loop works; queues view, task details and actions (retry/revoke) are on the roadmap.
+Early alpha. The live view works, the rest is on the way — see the roadmap below.
 
 ## Why
 
-- **Flower** is a web app: you have to deploy it, expose a port, keep it running.
-- **`celery inspect`** dumps raw JSON you can't read during an incident.
-- **celery-top** is what you actually want at 3 AM: run one command, see what's happening.
+Every time our queues acted up, I had two options. Flower — which someone has to deploy, keep alive and hide behind a proxy. Or `celery inspect active`, which dumps a wall of JSON at the exact moment I have zero patience for reading JSON.
+
+What I actually wanted at 3am was `top`, but for Celery. Couldn't find one, so I'm writing it.
 
 ## How it works
 
-Celery workers publish events (`task-started`, `task-succeeded`, `worker-heartbeat`, ...) to the broker. celery-top consumes that stream and renders live state with [Textual](https://github.com/Textualize/textual).
+Celery workers already broadcast events to your broker — task started, task failed, heartbeats. celery-top just listens to that stream and draws it with [Textual](https://github.com/Textualize/textual). That's the whole trick: your workers don't know it exists, nothing gets installed on the cluster side.
 
-Make sure events are enabled:
+The only requirement is that events are turned on. Run workers with `-E`, or flip it at runtime:
 
 ```
 celery -A yourapp control enable_events
 ```
 
-Or run workers with `-E`.
+## What works / what's next
 
-## Roadmap
+Works now:
 
-- [ ] Queue depths (Redis `LLEN` / RabbitMQ)
-- [ ] Task detail pane (args, traceback, timeline)
-- [ ] Actions: retry, revoke from the UI
+- live worker table: online/offline, active tasks, processed and failed counts
+- live task feed with state, runtime and retries
+
+Next, roughly in order:
+
+- [ ] queue depth (Redis `LLEN`, then RabbitMQ)
+- [ ] task detail pane — args, traceback, timeline
+- [ ] `r` to retry, `k` to revoke, right from the table
 - [ ] p95 runtime per task type
-- [ ] Filter and sort
+- [ ] filtering and sorting
+
+If one of these is the thing you're missing — open an issue, it moves up the list.
 
 ## Development
 
@@ -43,6 +50,4 @@ pytest
 ruff check .
 ```
 
-## License
-
-MIT
+MIT.

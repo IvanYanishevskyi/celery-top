@@ -1,5 +1,3 @@
-"""Aggregated cluster state built from the Celery event stream."""
-
 from __future__ import annotations
 
 import threading
