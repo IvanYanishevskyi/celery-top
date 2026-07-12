@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "celery-top"
+version = "0.1.0"
+description = "htop for Celery: a real-time terminal dashboard for queues, workers and tasks"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Ivan Yanishevskyi", email = "ivan.yanishevskyi@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["celery", "monitoring", "tui", "terminal", "htop"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+]
+dependencies = [
+    "celery>=5.3",
+    "textual>=0.60",
+    "redis>=4.5",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[project.scripts]
+celery-top = "celery_top.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/IvanYanishevskyi/celery-top"
+Issues = "https://github.com/IvanYanishevskyi/celery-top/issues"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
