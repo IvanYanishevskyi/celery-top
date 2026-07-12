@@ -8,8 +8,6 @@ from .state import ClusterState
 
 
 class EventConsumer(threading.Thread):
-    """Consumes celery events from the broker and feeds ClusterState."""
-
     def __init__(self, broker_url: str, state: ClusterState) -> None:
         super().__init__(daemon=True, name="celery-top-events")
         self.app = Celery(broker=broker_url)

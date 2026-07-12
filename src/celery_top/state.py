@@ -35,8 +35,6 @@ TASK_HISTORY = 500
 
 @dataclass
 class ClusterState:
-    """Thread-safe view of workers and tasks, updated by the event consumer."""
-
     workers: dict[str, WorkerInfo] = field(default_factory=dict)
     tasks: dict[str, TaskInfo] = field(default_factory=dict)
     events_seen: int = 0
@@ -102,7 +100,6 @@ class ClusterState:
             t.state = "REVOKED"
 
     def snapshot(self) -> tuple[list[WorkerInfo], list[TaskInfo], int]:
-        """Return copies safe to render from another thread."""
         with self._lock:
             now = time.time()
             for w in self.workers.values():
