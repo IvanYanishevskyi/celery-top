@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import time
+from typing import ClassVar
 
 from textual.app import App, ComposeResult
 from textual.containers import Vertical
@@ -20,7 +21,7 @@ def _fmt_runtime(seconds: float | None) -> str:
 
 class CeleryTopApp(App):
     TITLE = "celery-top"
-    BINDINGS = [("q", "quit", "Quit")]
+    BINDINGS: ClassVar = [("q", "quit", "Quit")]
     CSS = """
     #status { height: 1; padding: 0 1; color: $text-muted; }
     DataTable { height: 1fr; }

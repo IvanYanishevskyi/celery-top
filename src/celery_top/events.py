@@ -22,7 +22,7 @@ class EventConsumer(threading.Thread):
                         connection, handlers={"*": self.state.handle_event}
                     )
                     receiver.capture(limit=None, timeout=None, wakeup=True)
-            except Exception:
+            except Exception:  # noqa: BLE001 - reconnect on any broker error
                 if self._stop.wait(2.0):
                     return
 
