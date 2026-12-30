@@ -19,9 +19,8 @@ classifiers = [
     "Topic :: System :: Monitoring",
 ]
 dependencies = [
-    "celery>=5.3",
+    "celery[redis]>=5.3",
     "textual>=0.60",
-    "redis>=4.5",
 ]
 
 [project.optional-dependencies]
